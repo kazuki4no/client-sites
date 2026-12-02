@@ -203,6 +203,31 @@ footer{background:#0A2038;color:#B8C7D6;padding:2.5rem 0 7rem;font-size:.85rem;}
 .foot b{color:#fff;display:block;margin-bottom:.3rem;}
 .copy{margin-top:1.5rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);font-size:.78rem;text-align:center;}
 
+/* entry form（既存サイトのフォームと連携） */
+.ef{background:#fff;color:var(--ink);border-radius:16px;max-width:760px;margin:3rem auto 0;padding:2.4rem 2.2rem;text-align:left;}
+.ef h3{font-size:clamp(1.25rem,4vw,1.6rem);font-weight:900;color:var(--deep);text-align:center;margin-bottom:.4rem;}
+.ef .ef-lead{color:var(--muted);text-align:center;font-size:.92rem;margin-bottom:1.8rem;opacity:1;}
+.ef-row{margin-bottom:1.2rem;}
+.ef-row label{display:flex;align-items:center;gap:.5rem;font-weight:700;color:var(--deep);font-size:.95rem;margin-bottom:.35rem;}
+.ef-req,.ef-opt{font-size:.7rem;font-weight:700;padding:.05rem .45rem;border-radius:3px;}
+.ef-req{background:var(--orange);color:#fff;}
+.ef-opt{background:var(--pale);color:var(--muted);border:1px solid var(--line);}
+.ef input[type=text],.ef input[type=email],.ef input[type=tel],.ef textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:.75rem .9rem;background:#FBFDFE;transition:border-color .15s;}
+.ef input:focus,.ef textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(31,111,168,.15);}
+.ef textarea{min-height:170px;resize:vertical;line-height:1.7;}
+.ef .note{font-size:.8rem;color:var(--muted);margin-top:.3rem;}
+.ef .err{display:none;font-size:.82rem;color:#C62828;margin-top:.3rem;font-weight:700;}
+.ef-row.ng input,.ef-row.ng textarea{border-color:#C62828;background:#FFF7F7;}
+.ef-row.ng .err{display:block;}
+.ef-submit{text-align:center;margin-top:1.8rem;}
+.ef-submit .btn{border:0;cursor:pointer;font-family:inherit;min-width:260px;}
+.ef-submit .btn:disabled{opacity:.6;cursor:wait;}
+.ef-msg{display:none;margin-top:1rem;text-align:center;font-size:.88rem;color:#C62828;font-weight:700;}
+.ef-small{font-size:.75rem;color:var(--muted);text-align:center;margin-top:1.4rem;line-height:1.7;}
+.ef-small a{text-decoration:underline;}
+.ef .note,.ef .err,.ef .ef-msg,.ef .ef-small{margin-bottom:0;opacity:1;}
+.grecaptcha-badge{visibility:hidden;}
+
 /* fixed entry bar */
 .fixbar{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(15,46,79,.96);backdrop-filter:blur(6px);padding:.7rem 1rem;display:flex;gap:.7rem;justify-content:center;align-items:center;box-shadow:0 -4px 16px rgba(0,0,0,.2);}
 .fixbar .btn{padding:.75rem 1.4rem;font-size:.95rem;flex:1 1 auto;max-width:320px;}
@@ -239,6 +264,8 @@ footer{background:#0A2038;color:#B8C7D6;padding:2.5rem 0 7rem;font-size:.85rem;}
   .rec-box{padding:1.4rem;}
   .rec-box img{margin:0 auto;}
   footer{padding-bottom:6.5rem;}
+  .ef{padding:1.8rem 1.1rem;margin-top:2.4rem;}
+  .ef-submit .btn{min-width:0;width:100%;}
 }
 </style>
 </head>
@@ -583,7 +610,62 @@ footer{background:#0A2038;color:#B8C7D6;padding:2.5rem 0 7rem;font-size:.85rem;}
     <p>電話でもフォームでも。「話を聞くだけ」でも構いません。受付 8:00〜17:00</p>
     <div class="final-cta">
       <a class="btn btn-tel" href="tel:0476951919"><span class="tel">0476-95-1919<small>電話でエントリー（担当：桜井）</small></span></a>
-      <a class="btn btn-entry" href="https://9519.co.jp/contact.html">フォームからエントリー</a>
+      <a class="btn btn-entry" href="#entry-form">フォームからエントリー</a>
+    </div>
+
+    <!-- ▼応募フォーム：既存サイト（9519.co.jp/contact.html）のお問い合わせフォームと同じ送信先・項目IDを使用。
+         9519.co.jp 上に設置したときだけ送信できます（reCAPTCHAと送信先が同じドメイン前提のため）。
+         フォームIDや項目IDが変わった場合は、contact.html のソースに合わせて name="form_items[...]" を更新してください。 -->
+    <div class="ef" id="entry-form">
+      <h3>Webでエントリー</h3>
+      <p class="ef-lead">履歴書は不要です。まずはお名前とご連絡先だけでも大丈夫です。</p>
+      <form method="post" action="https://9519.co.jp/forms/confirm" id="form_12685" novalidate>
+        <input type="hidden" name="index_id" value="12685">
+        <input type="hidden" name="page_index_id" value="125837">
+        <input type="hidden" name="main_content_index_id" value="604134">
+        <input type="hidden" name="authenticity_token" id="ef-token" value="">
+        <input type="hidden" name="grecaptcha_submit" value="form_send">
+        <input type="hidden" name="g-recaptcha-response" id="ef-recaptcha" value="">
+        <!-- ご用件は「求人について」で固定 -->
+        <input type="hidden" name="form_items[742197]" value="求人について">
+        <input type="hidden" name="form_items[742198]" value="">
+
+        <div class="ef-row" data-rule="required">
+          <label for="form_items_742199">お名前 <span class="ef-req">必須</span></label>
+          <input type="text" name="form_items[742199]" id="form_items_742199" autocomplete="name" placeholder="例）桜井 太郎">
+          <p class="err">お名前を入力してください</p>
+        </div>
+        <div class="ef-row">
+          <label for="form_items_742200">フリガナ <span class="ef-opt">任意</span></label>
+          <input type="text" name="form_items[742200]" id="form_items_742200" placeholder="例）サクライ タロウ">
+        </div>
+        <div class="ef-row" data-rule="email">
+          <label for="form_items_742201">メールアドレス <span class="ef-req">必須</span></label>
+          <input type="email" name="form_items[742201]" id="form_items_742201" autocomplete="email" inputmode="email" placeholder="例）example@mail.com">
+          <p class="err">メールアドレスを正しく入力してください</p>
+        </div>
+        <div class="ef-row">
+          <label for="form_items_742202">電話番号 <span class="ef-opt">任意</span></label>
+          <input type="tel" name="form_items[742202]" id="form_items_742202" autocomplete="tel" inputmode="tel" placeholder="例）090-1234-5678">
+          <p class="note">お電話でのご連絡を希望される方はご記入ください</p>
+        </div>
+        <div class="ef-row">
+          <label for="form_items_742203">ご住所 <span class="ef-opt">任意</span></label>
+          <textarea name="form_items[742203]" id="form_items_742203" rows="2" style="min-height:0" autocomplete="street-address" placeholder="例）千葉県成田市〇〇"></textarea>
+        </div>
+        <div class="ef-row" data-rule="required">
+          <label for="form_items_742204">ご質問・ご希望など <span class="ef-req">必須</span></label>
+          <textarea name="form_items[742204]" id="form_items_742204" rows="7" placeholder="例）&#10;・年齢：&#10;・現在のお仕事／経験の有無：&#10;・面接の希望日時：&#10;・「まずは話を聞きたい」「見学したい」などもお気軽にどうぞ"></textarea>
+          <p class="err">ご質問・ご希望などを入力してください</p>
+        </div>
+
+        <div class="ef-submit">
+          <button type="button" class="btn btn-entry" id="ef-send">入力内容を確認する</button>
+          <p class="ef-msg" id="ef-msg"></p>
+        </div>
+        <p class="ef-small">次の画面で内容をご確認のうえ送信してください。ご記入いただいたメールアドレスに自動返信メールが届きます。<br>
+        <a href="https://9519.co.jp/privacy_policy.html" target="_blank" rel="noopener">個人情報保護方針</a>　This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -602,7 +684,67 @@ footer{background:#0A2038;color:#B8C7D6;padding:2.5rem 0 7rem;font-size:.85rem;}
 <!-- 追従エントリーバー（PC・スマホ共通） -->
 <div class="fixbar">
   <a class="btn btn-tel" href="tel:0476951919">電話で相談</a>
-  <a class="btn btn-entry" href="https://9519.co.jp/contact.html">エントリーする</a>
+  <a class="btn btn-entry" href="#entry-form">エントリーする</a>
 </div>
+
+<!-- 応募フォーム送信処理（既存サイトのreCAPTCHA v3・フォームと連携） -->
+<script src="https://www.google.com/recaptcha/api.js?render=6LecggwqAAAAAJsRjf3GJdlyCrAAGj0GVE8gRSxG" async defer></script>
+<script>
+(function(){
+  var SITEKEY='6LecggwqAAAAAJsRjf3GJdlyCrAAGj0GVE8gRSxG';
+  var form=document.getElementById('form_12685');
+  var btn=document.getElementById('ef-send');
+  var msg=document.getElementById('ef-msg');
+  if(!form) return;
+  var onSite=/(^|\.)9519\.co\.jp$/.test(location.hostname);
+
+  // contact.html から最新のセキュリティトークンを取得（同じドメイン上でのみ動作）
+  function refreshToken(){
+    if(!onSite) return Promise.resolve();
+    return fetch('/contact.html',{credentials:'same-origin',cache:'no-store'})
+      .then(function(r){return r.text();})
+      .then(function(html){
+        var d=new DOMParser().parseFromString(html,'text/html');
+        var t=d.querySelector('#form_12685 input[name="authenticity_token"]');
+        if(t) document.getElementById('ef-token').value=t.value;
+      }).catch(function(){});
+  }
+  refreshToken();
+
+  function validate(){
+    var ok=true,first=null;
+    form.querySelectorAll('.ef-row[data-rule]').forEach(function(row){
+      var f=row.querySelector('input,textarea'),v=f.value.trim(),bad=false;
+      if(row.dataset.rule==='required') bad=!v;
+      if(row.dataset.rule==='email') bad=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      row.classList.toggle('ng',bad);
+      if(bad){ok=false;if(!first)first=f;}
+    });
+    if(first) first.focus();
+    return ok;
+  }
+  form.addEventListener('input',function(e){
+    var row=e.target.closest('.ef-row.ng'); if(row) row.classList.remove('ng');
+  });
+
+  function fail(t){msg.textContent=t;msg.style.display='block';btn.disabled=false;}
+
+  btn.addEventListener('click',function(){
+    msg.style.display='none';
+    if(!validate()) return;
+    if(!onSite){fail('このフォームは 9519.co.jp に設置したときに送信できます（プレビューでは送信されません）');return;}
+    if(!window.grecaptcha||!grecaptcha.execute){fail('通信エラーが発生しました。少し待ってから、もう一度お試しください。お急ぎの方はお電話ください。');return;}
+    btn.disabled=true;
+    refreshToken().then(function(){
+      grecaptcha.ready(function(){
+        grecaptcha.execute(SITEKEY,{action:'form_send'}).then(function(token){
+          document.getElementById('ef-recaptcha').value=token;
+          form.submit();
+        },function(){fail('送信できませんでした。お手数ですがお電話でご連絡ください。');});
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
