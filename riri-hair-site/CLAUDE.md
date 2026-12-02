@@ -29,7 +29,7 @@
 
 ## 採用ページへのリンク
 
-採用ページはこのサイトとは別に作っている。ナビの「RECRUIT」、トップの募集告知、SERVICE のアイラッシュ欄からリンクしており、該当する `<a>` には `data-recruit-link` が付いている。いまはテスト用 URL(`https://kazuki4no.github.io/client-sites/riri-hair/recruit3.html`)。本番では全ページの該当リンクを `recruit/` に置き換える。
+採用ページはこのサイトとは別に作っている。ナビの「RECRUIT」、トップの募集告知、SERVICE のアイラッシュ欄からリンクしており、該当する `<a>` には `data-recruit-link` が付いている。いまはテスト用 URL(`https://kazuki4no.github.io/client-sites/riri-hair/recruit2.html`)。本番では全ページの該当リンクを `recruit/` に置き換える。
 
 ## よくある作業
 
