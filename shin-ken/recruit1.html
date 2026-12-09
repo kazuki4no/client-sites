@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>採用情報｜建築施工管理｜株式会社真行寺建設</title>
+<meta name="description" content="千葉県芝山町、創業1926年の真行寺建設が建築施工管理を募集。完全週休2日制・年間休日約125日・月給45万円〜。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{max-width:100%;overflow-x:hidden;}
+img{max-width:100%;height:auto;display:block;}
+:root{
+  --paper:#f5f4ec; --ink:#1c2a22; --green:#2c6a43; --line:#c5cab9; --faint:#e6e7da;
+  --accent:#dd7f1f; --mute:#6c756a;
+  --mono:"Roboto Mono",monospace;
+}
+html{scroll-behavior:smooth;}
+body{font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.9;word-break:break-word;}
+a{color:inherit;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 2rem;}
+
+/* ヘッダー */
+.head{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink);}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;}
+.brand{font-weight:900;text-decoration:none;font-size:1.05rem;letter-spacing:.04em;line-height:1.3;}
+.brand small{display:block;font-weight:500;font-size:.68rem;color:var(--mute);letter-spacing:.1em;}
+.gnav{display:flex;gap:1.6rem;list-style:none;font-size:.88rem;font-weight:700;}
+.gnav a{text-decoration:none;}
+.gnav a:hover{color:var(--green);}
+.btn{display:inline-block;background:var(--accent);color:#fff;font-weight:900;text-decoration:none;padding:.85em 2em;border:2px solid var(--ink);letter-spacing:.06em;line-height:1.4;text-align:center;}
+.btn:hover{background:var(--ink);}
+.btn.line{background:transparent;color:var(--ink);}
+.btn.line:hover{background:var(--ink);color:#fff;}
+.btn.sm{padding:.45em 1.1em;font-size:.85rem;}
+
+/* ヒーロー：工程表の表題欄 */
+.hero{border-bottom:2px solid var(--ink);}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;}
+.hero-text{padding:3.2rem 2.4rem 3rem 0;}
+.title-block{display:grid;grid-template-columns:auto 1fr;border:1px solid var(--ink);font-size:.8rem;max-width:440px;margin-bottom:2.2rem;line-height:1.6;}
+.title-block dt,.title-block dd{padding:.35em .8em;border-bottom:1px solid var(--ink);}
+.title-block dt{border-right:1px solid var(--ink);color:var(--mute);white-space:nowrap;}
+.title-block dt:last-of-type,.title-block dd:last-of-type{border-bottom:0;}
+.title-block dd{font-weight:700;}
+h1 span,h2 span.k{display:inline-block;}
+h1{font-size:clamp(1.7rem,4.2vw,2.7rem);font-weight:900;line-height:1.35;letter-spacing:.02em;}
+.hero-sub{margin-top:1.4rem;max-width:30em;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem;}
+.hero-photo{border-left:2px solid var(--ink);min-height:420px;background-size:cover;background-position:center;}
+
+/* ページ全体の工程表（目次） */
+.gantt{padding:2.6rem 0 3rem;border-bottom:2px solid var(--ink);background:
+  repeating-linear-gradient(90deg,transparent 0,transparent calc(12.5% - 1px),var(--faint) calc(12.5% - 1px),var(--faint) 12.5%);}
+.gantt-cap{font-size:.82rem;color:var(--mute);margin-bottom:1rem;background:var(--paper);display:inline-block;padding-right:.8em;}
+.g-row{display:grid;grid-template-columns:11.5em 1fr;align-items:center;text-decoration:none;border-top:1px solid var(--line);}
+.g-row:last-child{border-bottom:1px solid var(--line);}
+.g-row span{font-weight:700;font-size:.92rem;padding:.55em .6em .55em 0;background:var(--paper);}
+.g-row i{display:block;height:14px;background:var(--green);margin-left:var(--s);width:var(--w);}
+.g-row:hover i{background:var(--accent);}
+.g-row.goal i{background:var(--accent);}
+
+/* セクション共通：見出し＋進み具合の目盛り */
+section{padding:4.5rem 0;border-bottom:2px solid var(--ink);}
+.sec-head{margin-bottom:2.4rem;}
+.prog{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:260px;margin-bottom:1rem;}
+.prog b{height:8px;border:1px solid var(--ink);}
+.prog b.on{background:var(--green);}
+.prog b.now{background:var(--accent);}
+h2{font-size:clamp(1.45rem,4.2vw,2.1rem);font-weight:900;line-height:1.45;}
+.lead{margin-top:.8rem;max-width:40em;}
+.note{font-size:.78rem;color:#8a9085;margin-top:.8rem;}
+
+/* 働く魅力：数字の行 */
+.facts{border-top:1px solid var(--ink);}
+.fact{display:grid;grid-template-columns:15rem 1fr;gap:2rem;padding:1.6rem 0;border-bottom:1px solid var(--ink);align-items:baseline;}
+.fact .num{font-family:var(--mono);font-weight:700;font-size:clamp(2rem,6vw,3rem);line-height:1.1;letter-spacing:-.03em;}
+.fact .num small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:.95rem;font-weight:700;letter-spacing:0;margin-left:.2em;}
+.fact h3{font-size:1.1rem;font-weight:900;}
+.fact p{margin-top:.2rem;}
+
+/* 100年の工程表 */
+.century{margin-top:3.5rem;}
+.century h3{font-size:1.15rem;font-weight:900;margin-bottom:1rem;}
+.c-axis{position:relative;height:1.6em;font-family:var(--mono);font-size:.72rem;color:var(--mute);margin-left:13em;border-bottom:1px solid var(--ink);padding-bottom:.2rem;}
+.c-row{display:grid;grid-template-columns:13em 1fr;align-items:center;border-bottom:1px solid var(--line);}
+.c-axis span{position:absolute;top:0;}
+.c-row span{font-size:.88rem;padding:.5em .6em .5em 0;line-height:1.5;}
+.c-row span em{font-style:normal;font-family:var(--mono);font-weight:700;margin-right:.5em;}
+.c-row i{display:block;height:12px;background:var(--green);margin-left:var(--s);width:var(--w);}
+.c-row.next i{background:repeating-linear-gradient(90deg,var(--accent) 0 8px,transparent 8px 13px);}
+.c-row.next span{font-weight:900;}
+
+/* 仕事内容 */
+.band{display:grid;grid-template-columns:1.3fr 1fr 1fr;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:2.6rem;}
+.band figure{position:relative;border-right:2px solid var(--ink);}
+.band figure:last-child{border-right:0;}
+.band img{width:100%;height:300px;object-fit:cover;}
+.band figcaption{font-size:.78rem;padding:.4em .8em;border-top:1px solid var(--ink);background:var(--paper);}
+.kanri{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3rem;}
+.kanri div{padding:1.1rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:4.2em 1fr;gap:1rem;align-items:baseline;}
+.kanri b{font-size:1.25rem;font-weight:900;color:var(--green);}
+
+/* 1日の工程表 */
+.day-axis{display:grid;grid-template-columns:repeat(19,1fr);margin-left:19em;font-family:var(--mono);font-size:.7rem;color:var(--mute);border-bottom:1px solid var(--ink);}
+.day-axis span{grid-column:span 2;}
+.d-row{display:grid;grid-template-columns:19em 1fr;align-items:center;border-bottom:1px solid var(--line);}
+.d-row .what{padding:.7em .8em .7em 0;line-height:1.55;font-size:.93rem;display:flex;gap:.9em;}
+.d-row time{font-family:var(--mono);font-weight:700;flex:none;width:3.2em;}
+.d-row .track{align-self:stretch;display:flex;align-items:center;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/19*2 - 1px),var(--faint) calc(100%/19*2 - 1px),var(--faint) calc(100%/19*2));}
+.d-row i{display:block;height:14px;background:var(--green);margin-left:var(--s);width:var(--w);}
+.d-row.rest i{background:transparent;border:1px dashed var(--ink);}
+
+/* 先輩メッセージ */
+.voice{display:grid;grid-template-columns:120px 1fr;gap:1.6rem;padding:1.6rem 0;border-bottom:1px solid var(--ink);}
+.voices{border-top:1px solid var(--ink);}
+.voice img{width:120px;height:120px;object-fit:cover;border:1px solid var(--ink);}
+.voice .who{font-weight:900;}
+.voice .who small{font-weight:500;color:var(--mute);margin-left:.8em;font-size:.82rem;}
+.voice .msg{font-size:1.08rem;font-weight:700;margin:.2rem 0 .3rem;line-height:1.7;}
+.voice .meta{font-size:.82rem;color:var(--mute);}
+
+/* FAQ */
+.faq{border-top:1px solid var(--ink);}
+.faq details{border-bottom:1px solid var(--ink);}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;padding:1.1rem 2.4rem 1.1rem 0;position:relative;width:100%;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"＋";position:absolute;right:.2rem;top:1.05rem;font-weight:900;color:var(--green);}
+.faq details[open] summary::after{content:"－";}
+.faq details p{padding:0 0 1.3rem;max-width:44em;}
+
+/* 採用担当 */
+.tanto{display:grid;grid-template-columns:150px 1fr;gap:2rem;align-items:center;}
+.tanto .ph{width:150px;height:150px;border:1px solid var(--ink);background:var(--faint);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;}
+.tanto .name{font-weight:900;font-size:1.1rem;}
+.tanto .name small{font-weight:500;color:var(--mute);font-size:.82rem;margin-left:.8em;}
+
+/* 募集要項 */
+.yoko{border-top:2px solid var(--ink);}
+.yoko div{display:grid;grid-template-columns:10em 1fr;border-bottom:1px solid var(--ink);}
+.yoko dt{font-weight:900;padding:1.1rem 1rem 1.1rem 0;border-right:1px solid var(--ink);}
+.yoko dd{padding:1.1rem 0 1.1rem 1.4rem;}
+
+/* 応募 */
+.entry{background:var(--ink);color:#fff;border-bottom:0;}
+.entry h2{font-size:clamp(1.6rem,5vw,2.6rem);}
+.entry .prog b{border-color:#fff;}
+.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:2.4rem;border-top:1px solid rgba(255,255,255,.5);}
+.entry-grid > div{padding:1.8rem 2rem 0 0;}
+.entry-grid > div + div{padding-left:2rem;border-left:1px solid rgba(255,255,255,.5);}
+.tel{font-family:var(--mono);font-size:clamp(1.7rem,6vw,2.5rem);font-weight:700;text-decoration:none;display:block;line-height:1.3;}
+.entry .btn{border-color:#fff;margin-top:.6rem;}
+.entry .btn:hover{background:#fff;color:var(--ink);}
+.flow{display:flex;flex-wrap:wrap;gap:.4rem 0;list-style:none;margin-top:2.4rem;font-weight:700;font-size:.92rem;}
+.flow li{padding:.3em 1.2em .3em 0;margin-right:1.2em;border-right:1px solid rgba(255,255,255,.5);}
+.flow li:last-child{border:0;}
+
+footer{background:var(--ink);color:#cfd6cc;font-size:.82rem;padding:2.4rem 0 3rem;border-top:1px solid rgba(255,255,255,.3);}
+footer strong{color:#fff;font-size:1rem;display:block;margin-bottom:.3rem;}
+footer a{color:#fff;}
+
+@media (max-width:768px){
+  .wrap{padding:0 1.1rem;}
+  .gnav{display:none;}
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-text{padding:2.2rem 0 2.2rem;}
+  .hero-photo{border-left:0;border-top:2px solid var(--ink);min-height:240px;margin:0 -1.1rem;}
+  .gantt{background:none;}
+  .g-row{grid-template-columns:9em 1fr;}
+  .g-row span{font-size:.85rem;}
+  section{padding:3.2rem 0;}
+  .fact{grid-template-columns:1fr;gap:.4rem;padding:1.3rem 0;}
+  .c-axis{display:none;}
+  .c-row{grid-template-columns:1fr;padding:.3rem 0 .6rem;}
+  .c-row span{padding:.3em 0 .2em;}
+  .band{grid-template-columns:1fr;}
+  .band figure{border-right:0;border-bottom:2px solid var(--ink);}
+  .band figure:last-child{border-bottom:0;}
+  .band img{height:220px;}
+  .kanri{grid-template-columns:1fr;}
+  .day-axis{display:none;}
+  .d-row{grid-template-columns:1fr;}
+  .d-row .track{display:none;}
+  .voice{grid-template-columns:84px 1fr;gap:1rem;}
+  .voice img{width:84px;height:84px;}
+  .voice .who small{display:block;margin-left:0;}
+  .tanto{grid-template-columns:1fr;gap:1.2rem;}
+  .yoko div{display:block;padding:1rem 0;}
+  .yoko dt{border-right:0;padding:0 0 .2rem;color:var(--green);}
+  .yoko dd{padding:0;}
+  .entry-grid{grid-template-columns:1fr;}
+  .entry-grid > div{padding:1.5rem 0;}
+  .entry-grid > div + div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.5);}
+  .flow li{border:0;margin-right:0;width:100%;}
+}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="wrap">
+    <!-- ロゴ画像がある場合は images/logo.png を置き、下のテキストを <img src="images/logo.png" alt="株式会社真行寺建設" style="height:36px"> に差し替え -->
+    <a class="brand" href="#top">株式会社真行寺建設<small>採用情報</small></a>
+    <ul class="gnav">
+      <li><a href="#miryoku">働く条件</a></li>
+      <li><a href="#shigoto">仕事内容</a></li>
+      <li><a href="#ichinichi">1日の工程</a></li>
+      <li><a href="#senpai">先輩</a></li>
+      <li><a href="#yoko">募集要項</a></li>
+    </ul>
+    <a class="btn sm" href="#entry">応募する</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <dl class="title-block">
+        <dt>工事名</dt><dd>建築施工管理（正社員）の採用</dd>
+        <dt>場所</dt><dd>千葉県山武郡芝山町</dd>
+        <dt>工期</dt><dd>1926年 創業 〜 継続中</dd>
+      </dl>
+      <h1><span>100年目の工務店の、</span><br><span>次の工程を</span><span>任せたい。</span></h1>
+      <p class="hero-sub">大正15年、製材所として創業。四代目のいま、木の住まいづくりから公共工事へと仕事が広がっています。現場を任せられる施工管理を募集します。</p>
+      <div class="hero-cta">
+        <a class="btn" href="#entry">応募する</a>
+        <a class="btn line" href="#yoko">募集要項を見る</a>
+      </div>
+    </div>
+    <!-- 添付画像「緑の外壁の平屋と芝生」を images/hero.jpg として使用 -->
+    <div class="hero-photo" style="background-image:url('images/hero.jpg');" role="img" aria-label="真行寺建設が手がけた平屋の住まい"></div>
+  </div>
+</div>
+
+<!-- ページ全体を1枚の工程表に見立てた目次 -->
+<nav class="gantt" aria-label="このページの工程表">
+  <div class="wrap">
+    <p class="gantt-cap">このページの工程表（上から順に読むと、応募まで約5分です）</p>
+    <a class="g-row" href="#miryoku" style="--s:0%;--w:14%"><span>働く条件を知る</span><i></i></a>
+    <a class="g-row" href="#shigoto" style="--s:12.5%;--w:15%"><span>仕事内容を知る</span><i></i></a>
+    <a class="g-row" href="#ichinichi" style="--s:25%;--w:15%"><span>1日の流れを見る</span><i></i></a>
+    <a class="g-row" href="#senpai" style="--s:37.5%;--w:15%"><span>先輩を知る</span><i></i></a>
+    <a class="g-row" href="#faq" style="--s:50%;--w:14%"><span>疑問を解消する</span><i></i></a>
+    <a class="g-row" href="#yoko" style="--s:62.5%;--w:20%"><span>募集要項を確認する</span><i></i></a>
+    <a class="g-row goal" href="#entry" style="--s:87.5%;--w:12.5%"><span>応募する</span><i></i></a>
+  </div>
+</nav>
+
+<section id="miryoku">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="prog" aria-hidden="true"><b class="now"></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      <h2>現場を守る人が、無理なく続けられる条件を。</h2>
+      <p class="lead">資格と経験をきちんと評価し、休みをきちんと取る。長く続いてきた会社だからこそ、働く条件の整備に力を入れています。</p>
+    </div>
+    <div class="facts">
+      <div class="fact">
+        <p class="num">45<small>万円〜／月給</small></p>
+        <div><h3>資格を、給与で評価します</h3><p>月給45万円〜60万円＋諸手当、賞与年2回。1級資格（一級建築士・1級施工管理技士）をお持ちの方は月給50万円以上も可能です。</p></div>
+      </div>
+      <div class="fact">
+        <p class="num">125<small>日／年間休日（約）</small></p>
+        <div><h3>土日は、会社ごと休みます</h3><p>完全週休2日制（土・日）に祝日、夏季、年末年始。会社の定休日も土日祝です。産休・育休の取得実績があり、子育て中の社員も活躍しています。</p></div>
+      </div>
+      <div class="fact">
+        <p class="num">1926<small>年創業</small></p>
+        <div><h3>材木屋から続く、地元の信頼</h3><p>地元・山武の杉をふんだんに使った木の住まいが原点。新築、リフォーム、店舗、福祉施設、そして公共工事まで、地域の建物を幅広く任されています。</p></div>
+      </div>
+      <div class="fact">
+        <p class="num">2<small>級から応募可</small></p>
+        <div><h3>次の資格は、会社が後押しします</h3><p>二級建築士または2級施工管理技士があれば応募できます。資格取得支援制度と資格手当があり、ブランクのある方、経験の浅い方も歓迎です。</p></div>
+      </div>
+    </div>
+
+    <div class="century">
+      <h3>真行寺建設 100年の工程表</h3>
+      <div class="c-axis" aria-hidden="true"><span style="left:0">1926</span><span style="left:45.45%">1976</span><span style="left:90.9%">2026</span></div>
+      <div class="c-row" style="--s:0%;--w:28.2%"><span><em>1926</em>二川第二製材所として創業</span><i></i></div>
+      <div class="c-row" style="--s:28.2%;--w:13.6%"><span><em>1957</em>有限会社真行寺製材所に</span><i></i></div>
+      <div class="c-row" style="--s:41.8%;--w:12.7%"><span><em>1972</em>有限会社真行寺建設を設立</span><i></i></div>
+      <div class="c-row" style="--s:54.5%;--w:36.4%"><span><em>1986</em>株式会社へ組織変更</span><i></i></div>
+      <div class="c-row" style="--s:88.2%;--w:2.7%"><span><em>2023</em>宅地建物取引業の免許を取得</span><i></i></div>
+      <div class="c-row next" style="--s:90.9%;--w:9.1%"><span><em>次</em>ここからの工程を、あなたと</span><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="shigoto">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="prog" aria-hidden="true"><b class="on"></b><b class="now"></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      <h2>着工から引き渡しまで、現場の4つを預かる仕事。</h2>
+      <p class="lead">戸建住宅・共同住宅・店舗などの新築とリフォームの現場を担当します。職人さんや協力会社、お施主様の間に立ち、建物を図面どおり、予定どおりに仕上げる役割です。</p>
+    </div>
+    <div class="kanri">
+      <div><b>安全</b><p>現場で働く全員が、無事に家へ帰れるように。</p></div>
+      <div><b>品質</b><p>図面と仕様どおりに施工されているかを確かめる。</p></div>
+      <div><b>工程</b><p>協力会社と資材を手配し、工程表どおりに進める。</p></div>
+      <div><b>予算</b><p>無理のない予算で、いい家を。そのための原価管理。</p></div>
+    </div>
+  </div>
+  <div class="band">
+    <!-- 添付画像「白×紺の外壁の平屋」を images/work-house2.jpg として使用 -->
+    <figure><img src="images/work-house2.jpg" alt="白と紺の外壁の平屋住宅"><figcaption>注文住宅（平屋）</figcaption></figure>
+    <!-- 添付画像「園庭のある木造の建物」を images/work-facility.jpg として使用。キャプションは実際の建物名・用途に合わせて修正してください -->
+    <figure><img src="images/work-facility.jpg" alt="木の柱が並ぶ施設建築"><figcaption>施設建築</figcaption></figure>
+    <!-- 現場で働く様子の写真があると応募率が上がります。撮影できたら images/site.jpg に差し替え。現在は業種キーワード付きのダミー画像 -->
+    <figure><img src="https://loremflickr.com/800/600/construction,worker?random=1" alt="現場で働くスタッフ（差し替え用のイメージ）"><figcaption>現場の様子（※写真は差し替え用のイメージです）</figcaption></figure>
+  </div>
+</section>
+
+<!-- ▼社員の1日：以下はサンプルのタイムライン。実際の勤務内容に差し替えてください -->
+<section id="ichinichi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="prog" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="now"></b><b></b><b></b><b></b><b></b><b></b></div>
+      <h2>施工管理の1日を、工程表にすると。</h2>
+      <p class="lead">勤務時間は8:00〜17:30（実働8時間・休憩90分）です。</p>
+      <p class="note">※ここはサンプルです。勤務時間以外の内容は、実際には御社スタッフの1日の流れに差し替えます</p>
+    </div>
+    <div class="day-axis" aria-hidden="true"><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span style="grid-column:span 1">17</span></div>
+    <div class="d-row" style="--s:0%;--w:5.26%"><div class="what"><time>8:00</time><span>出社・朝礼。当日の工程と段取りを確認</span></div><div class="track"><i></i></div></div>
+    <div class="d-row" style="--s:5.26%;--w:15.8%"><div class="what"><time>8:30</time><span>現場へ移動。安全確認、職人さんと作業の打ち合わせ</span></div><div class="track"><i></i></div></div>
+    <div class="d-row" style="--s:21.05%;--w:21.05%"><div class="what"><time>10:00</time><span>現場を巡回。品質と進み具合を確認し、写真で記録</span></div><div class="track"><i></i></div></div>
+    <div class="d-row rest" style="--s:42.1%;--w:10.5%"><div class="what"><time>12:00</time><span>昼休憩（休憩は1日合計90分）</span></div><div class="track"><i></i></div></div>
+    <div class="d-row" style="--s:52.6%;--w:21.05%"><div class="what"><time>13:00</time><span>お施主様、協力会社との打ち合わせ</span></div><div class="track"><i></i></div></div>
+    <div class="d-row" style="--s:73.7%;--w:15.8%"><div class="what"><time>15:00</time><span>帰社。資材の手配、工程表の更新</span></div><div class="track"><i></i></div></div>
+    <div class="d-row" style="--s:89.5%;--w:10.5%"><div class="what"><time>16:30</time><span>書類作成、翌日の段取り</span></div><div class="track"><i></i></div></div>
+    <div class="d-row" style="--s:100%;--w:0%"><div class="what"><time>17:30</time><span>退勤</span></div><div class="track"></div></div>
+  </div>
+</section>
+
+<!-- ▼先輩からのメッセージ：会社HP「スタッフ紹介」の実際の内容から抜粋。写真は添付スクリーンショットから切り出したもの。掲載する人・文面は最終確認してください -->
+<section id="senpai">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="prog" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="now"></b><b></b><b></b><b></b><b></b></div>
+      <h2>同じ現場に立つ、先輩たち。</h2>
+      <p class="lead">工事部を中心に15名のスタッフがいます。応募前に、どんな人と働くのかを知ってください。</p>
+      <p class="note">当社ホームページ「スタッフ紹介」より抜粋</p>
+    </div>
+    <div class="voices">
+      <div class="voice">
+        <img src="images/staff-bucho-o.jpg" alt="工事部長 Oさん">
+        <div><p class="who">Oさん<small>工事部長</small></p><p class="msg">人との繋がりを大切に、お客様に喜んでいただける仕事をしていきたいと思います。</p><p class="meta">資格：二級建築士、一級土木施工管理技士／座右の銘：一期一会／趣味：釣り</p></div>
+      </div>
+      <div class="voice">
+        <img src="images/staff-koji-h.jpg" alt="工事部 Hさん">
+        <div><p class="who">Hさん<small>工事部</small></p><p class="msg">何事にも全力投球で頑張ります！</p><p class="meta">二級建築士の資格取得を目指しています／座右の銘：一張一弛／趣味：サーフィン、サウナ、野球</p></div>
+      </div>
+      <div class="voice">
+        <img src="images/staff-koji-y.jpg" alt="工事部 Yさん">
+        <div><p class="who">Yさん<small>工事部</small></p><p class="msg">明るく 楽しく 元気よく。</p><p class="meta">座右の銘：雲外蒼天／趣味：スポーツ（ソフトテニス）</p></div>
+      </div>
+      <div class="voice">
+        <img src="images/staff-koji-t.jpg" alt="工事部 Tさん">
+        <div><p class="who">Tさん<small>工事部</small></p><p class="msg">自然と触れ合うことが好きです。よろしくお願いします！</p><p class="meta">座右の銘：何ごとも楽しむこと／趣味：サーフィン、釣り</p></div>
+      </div>
+      <div class="voice">
+        <img src="images/staff-jomu-s.jpg" alt="常務取締役 Sさん">
+        <div><p class="who">Sさん<small>常務取締役</small></p><p class="msg">お客様に喜んでいただけるように、思いやりの心で仕事に取り組んで行きます。</p><p class="meta">資格：一級建築施工管理技士補、石綿作業主任者 ほか／座右の銘：一生懸命</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▼よくある質問：募集要項をもとにしたサンプル。実際のQ&Aに差し替えてください -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="prog" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="now"></b><b></b><b></b><b></b></div>
+      <h2>よくある質問</h2>
+      <p class="note">※ここはサンプルです。募集要項をもとにした回答例で、実際には御社の「よくある質問」が入ります</p>
+    </div>
+    <div class="faq">
+      <details open><summary>施工管理の経験が浅くても応募できますか。</summary><p>応募できます。二級建築士または2級施工管理技士の資格と普通自動車免許（AT限定可）があれば、経験の浅い方、ブランクのある方も歓迎しています。</p></details>
+      <details><summary>選考はどのように進みますか。</summary><p>書類選考のあと面接を行い、内定となります。面接の日時はご都合に合わせて調整します。</p></details>
+      <details><summary>休日に現場へ出ることはありますか。</summary><p>完全週休2日制（土・日）で、会社の定休日も土日祝です。工程の都合でやむを得ず出勤が必要になった場合の扱いは、面接時にご説明します。</p></details>
+      <details><summary>車で通勤できますか。</summary><p>マイカー通勤が可能です（通勤手当は月2万円まで）。最寄りのJR松尾駅からは車で約12分です。</p></details>
+      <details><summary>遠方からの転職でも大丈夫ですか。</summary><p>借上げ寮・社宅制度と住宅手当があります。詳しくはお問い合わせください。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ▼採用担当者の紹介（任意）：安心感が出るパーツ。不要なら削除可。写真・氏名は差し替えてください -->
+<section id="tanto">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="prog" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="now"></b><b></b><b></b></div>
+      <h2>応募後は、この担当者がご連絡します。</h2>
+      <p class="note">※ここはサンプルです。実際の採用担当者の写真・氏名・メッセージに差し替えます（不要なら削除できます）</p>
+    </div>
+    <div class="tanto">
+      <!-- 担当者の顔写真を images/tanto.jpg として保存し、下の div を <img src="images/tanto.jpg" alt="採用担当" style="width:150px;height:150px;object-fit:cover;border:1px solid #1c2a22"> に差し替え -->
+      <div class="ph" aria-hidden="true"><svg width="110" height="120" viewBox="0 0 110 120"><circle cx="55" cy="42" r="24" fill="#aeb5a6"/><path d="M8 120c0-30 20-46 47-46s47 16 47 46z" fill="#aeb5a6"/></svg></div>
+      <div>
+        <p class="name">採用担当 ○○<small>総務</small></p>
+        <p>「現場を見てから決めたい」「まず話だけ聞きたい」という段階でも大丈夫です。事務所や施工中の現場をご案内しますので、気軽にご連絡ください。</p>
+        <p style="margin-top:1rem"><a class="btn line sm" href="#entry">問い合わせ先を見る</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="yoko">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="prog" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="now"></b><b></b></div>
+      <h2>募集要項</h2>
+    </div>
+    <!-- 募集要項：マイナビ転職に掲載されていた内容をもとに記載。最新の条件に合わせて確認・修正してください -->
+    <dl class="yoko">
+      <div><dt>職種</dt><dd>建築施工管理</dd></div>
+      <div><dt>雇用形態</dt><dd>正社員（試用期間なし）</dd></div>
+      <div><dt>仕事内容</dt><dd>戸建住宅・共同住宅・店舗などの新築、リフォーム工事の施工管理。安全・品質・工程・予算の管理、協力会社や資材の手配、お客様との打ち合わせ、書類作成など。</dd></div>
+      <div><dt>応募資格</dt><dd>【必須】二級建築士または2級施工管理技士／普通自動車免許（AT限定可）<br>【歓迎】施工管理の実務経験、一級建築士・1級施工管理技士、準中型免許<br>学歴不問。ブランクのある方、経験の浅い方も歓迎します。</dd></div>
+      <div><dt>給与</dt><dd>月給45万円〜60万円＋諸手当<br>月給例：1級資格をお持ちの方 50万円以上／2級資格をお持ちの方 45万円以上<br>初年度の想定年収：600万円〜850万円<br>賞与：年2回</dd></div>
+      <div><dt>勤務地</dt><dd>千葉県山武郡芝山町小池1336-1<br>JR松尾駅より車で約12分／マイカー通勤可</dd></div>
+      <div><dt>勤務時間</dt><dd>8:00〜17:30（実働8時間・休憩90分）※残業あり</dd></div>
+      <div><dt>休日休暇</dt><dd>完全週休2日制（土・日）、祝日、夏季休暇、年末年始休暇、有給休暇、産前産後・育児・介護休暇<br>年間休日 約125日</dd></div>
+      <div><dt>手当</dt><dd>通勤手当（月2万円まで）、資格手当、住宅手当、家族手当</dd></div>
+      <div><dt>福利厚生</dt><dd>各種社会保険完備、退職金制度、資格取得支援制度、借上げ寮・社宅制度、制服貸与、社内イベント、受動喫煙対策あり</dd></div>
+      <div><dt>選考の流れ</dt><dd>書類選考 → 面接 → 内定</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="entry" id="entry">
+  <div class="wrap">
+    <div class="prog" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="now"></b></div>
+    <h2>工程表の最後の行は、<br>あなたの入社日です。</h2>
+    <p class="lead">応募も、応募前のご質問や見学のご相談も、お電話かフォームで受け付けています。</p>
+    <div class="entry-grid">
+      <div>
+        <p>お電話での応募・お問い合わせ</p>
+        <a class="tel" href="tel:0479770003">0479-77-0003</a>
+        <p style="font-size:.85rem">受付 8:00〜17:30（土日祝を除く）「採用の件で」とお伝えください</p>
+      </div>
+      <div>
+        <p>フォームでの応募・お問い合わせ</p>
+        <!-- 応募フォームのURLが決まったら href を差し替えてください（現在は会社HPのお問い合わせフォーム） -->
+        <a class="btn" href="https://www.shin-ken.net/toiawase/index.html" target="_blank" rel="noopener">応募フォームへ進む</a>
+      </div>
+    </div>
+    <ol class="flow"><li>応募</li><li>書類選考</li><li>面接（日時は相談）</li><li>内定</li></ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>株式会社真行寺建設</strong>
+    <p>〒289-1624 千葉県山武郡芝山町小池1336-1<br>TEL 0479-77-0003／FAX 0479-77-0025<br><a href="https://www.shin-ken.net/" target="_blank" rel="noopener">コーポレートサイト</a></p>
+    <p style="margin-top:1rem">&copy; 株式会社真行寺建設</p>
+  </div>
+</footer>
+</body>
+</html>
