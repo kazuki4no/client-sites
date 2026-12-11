@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>採用ページ 最終確認シート（6回目）｜RiRi hair</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+/* 代表に記入してもらう確認シート。回答はこのスマホ・PCの中だけに保存され、最後に「コピー」か「共有」で送ってもらう */
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{max-width:100%;overflow-x:hidden;}
+:root{--bg:#202c35;--ink:#1f2a33;--sub:#5d6a74;--line:#dcd7cc;--paper:#fff;--off:#f6f3ec;--gold:#8a7448;--ok:#2f7f6b;}
+body{background:var(--off);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;padding-bottom:150px;}
+a{color:var(--gold);}
+.head{background:var(--bg);color:#fff;padding:34px 0 30px;}
+.wrap{width:min(680px,90%);margin:0 auto;}
+.head small{letter-spacing:.14em;font-size:12px;color:#c9b384;}
+.head h1{font-size:clamp(1.4rem,5.6vw,1.9rem);line-height:1.5;margin:6px 0 14px;font-weight:700;}
+.head p{font-size:14.5px;color:#dfe4e7;margin-bottom:8px;}
+.head ol{font-size:14.5px;color:#dfe4e7;padding-left:1.4em;margin-top:10px;}
+.views{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+.views a{color:#fff;border:1px solid rgba(255,255,255,.5);padding:8px 14px;font-size:13.5px;text-decoration:none;}
+
+.part{margin-top:44px;}
+.part h2{font-size:19px;line-height:1.5;padding-bottom:10px;border-bottom:2px solid var(--ink);}
+.part>p{font-size:13.5px;color:var(--sub);margin-top:8px;}
+.q{background:var(--paper);border:1px solid var(--line);margin-top:16px;padding:20px 18px 18px;}
+.q.done{border-left:4px solid var(--ok);padding-left:15px;}
+.q h3{font-size:16.5px;line-height:1.6;}
+.q .now{font-size:13px;color:var(--sub);background:var(--off);padding:9px 12px;margin-top:10px;line-height:1.7;}
+.q .now b{color:var(--gold);font-weight:700;}
+.opts{margin-top:12px;display:grid;gap:8px;}
+.opts label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:12px 14px;cursor:pointer;font-size:15.5px;line-height:1.6;}
+.opts input{flex:none;width:20px;height:20px;margin-top:3px;accent-color:var(--bg);}
+.opts label:has(input:checked){border-color:var(--bg);background:#eef1f3;}
+.q textarea,.q input[type=text]{display:block;width:100%;margin-top:12px;border:1px solid #b9b3a6;border-radius:0;padding:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink);}
+.q textarea{min-height:96px;resize:vertical;}
+.q .memo{margin-top:10px;font-size:15px;}
+.q .lab{display:block;font-size:13px;color:var(--sub);margin-top:14px;}
+.q .lab+input,.q .lab+textarea{margin-top:4px;}
+
+.info{background:var(--paper);border:1px solid var(--line);margin-top:28px;padding:22px 18px;}
+.info h2{font-size:19px;line-height:1.5;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:12px;}
+.info h3{font-size:15px;margin:18px 0 6px;color:var(--gold);}
+.info p{font-size:14.5px;}
+.rep,.todo{margin:8px 0 8px 1.3em;font-size:14.5px;}
+.rep li,.todo li{padding:7px 0;border-bottom:1px solid var(--line);}
+.rep li:last-child,.todo li:last-child{border-bottom:0;}
+.rep b,.todo b{display:block;}
+.rj{border:1px solid var(--line);margin-top:12px;}
+.rj summary{cursor:pointer;padding:13px 14px;font-weight:700;font-size:15px;background:var(--off);}
+.rj pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:13.5px;line-height:1.75;padding:14px;max-height:340px;overflow:auto;border-top:1px solid var(--line);}
+.cp{display:block;width:calc(100% - 28px);margin:0 14px 14px;font:inherit;font-size:14.5px;font-weight:700;padding:12px;border:0;background:var(--bg);color:#fff;cursor:pointer;}
+.cp.all{width:100%;margin:14px 0 0;background:none;color:var(--ink);border:1px solid var(--ink);}
+.cpmsg{font-size:13px!important;color:var(--ok);margin-top:8px;min-height:1.6em;}
+.out{margin-top:44px;background:var(--paper);border:1px solid var(--line);padding:20px 18px;display:none;}
+.out h2{font-size:17px;margin-bottom:6px;}
+.out p{font-size:13.5px;color:var(--sub);}
+.out textarea{width:100%;min-height:240px;margin-top:10px;padding:12px;font:inherit;font-size:14px;border:1px solid #b9b3a6;}
+
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);color:#fff;padding:12px 0 14px;box-shadow:0 -2px 12px rgba(0,0,0,.2);z-index:10;}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+.bar .count{flex:1 1 100%;font-size:13px;color:#cfd5d9;}
+.bar button{flex:1 1 140px;font:inherit;font-size:15px;font-weight:700;padding:13px 10px;border:0;cursor:pointer;background:#c9b384;color:#1b252d;}
+.bar button.sub{background:none;color:#fff;border:1px solid rgba(255,255,255,.6);font-weight:400;}
+.reset{display:block;margin:34px auto 0;background:none;border:0;color:var(--sub);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="wrap">
+    <small>RiRi hair 採用ページ</small>
+    <h1>最終確認シート（6回目）</h1>
+    <p>岡田様、最終確認をありがとうございました。このページには、今回の報告、公開までの残りの作業、リジョブ貼り付け用の文章、最後の確認をまとめています。</p>
+    <ol>
+      <li>上から順に読んで、いちばん下の質問に答えてください。空欄のままでも大丈夫です。</li>
+      <li>入力はこの端末に自動で保存されます。途中で閉じても続きから再開できます。</li>
+      <li>終わったら、いちばん下の「回答をコピー」か「共有する」を押して、LINEやメールで送ってください。</li>
+    </ol>
+    <div class="views">
+      <a href="recruit2.html" target="_blank" rel="noopener">B案を見る（最新版）</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="info">
+    <h2>今回の報告</h2>
+    <p>最終確認（5回目）でいただいた内容を、ページに反映しました。</p>
+    <ul class="rep">
+      <li><b>アシスタントの給与</b>「月給20万〜30万円」を「基本給20万円」に直しました。</li>
+      <li><b>早番の退勤</b>スタイリストも 18:30 退勤にしました（9:00〜18:30）。「スタッフの1日」も 18:30 に直しています。</li>
+      <li><b>ハワイ社員旅行</b>福利厚生から外しました。「ハワイに行きたい。」の章は、「ハワイの雰囲気の中で働きたい。」に書き換えています。</li>
+      <li><b>交通費</b>「アシスタントは上限20,000円」は、リジョブの掲載をそのまま写したものです。リジョブでは、アシスタントの求人にだけ上限が書かれています。下の質問で、正しい内容を教えてください。</li>
+    </ul>
+    <p>そのほかの項目は「これでよい」とのことでしたので、文章の内容はこれで確定です。</p>
+  </section>
+
+  <section class="info">
+    <h2>公開（1月6日）までの残りの作業</h2>
+    <h3>岡田様にお願いしたいこと</h3>
+    <ol class="todo">
+      <li><b>写真を送る</b>ネイル、脱毛、スカルプインク、カフェ、ヘアの施術中、働いている様子。LINE かメールでお送りください。年内に届くと、1月6日に間に合います。</li>
+      <li><b>交通費の上限を答える</b>このページの質問 1 です。</li>
+      <li><b>リジョブの求人を直す</b>下の「リジョブ貼り付け用の文章」をコピーして使ってください。</li>
+    </ol>
+    <h3>こちら（制作側）で行うこと</h3>
+    <ol class="todo">
+      <li><b>写真をページに入れる</b>届いた写真を、各メニューの紹介に組み込みます。</li>
+      <li><b>公式サイトのメニューに「スタッフ募集」を追加</b>staff の次に入れます。</li>
+      <li><b>公開前のチェック</b>スマホと PC で表示を確かめます。</li>
+      <li><b>1月6日に公開</b></li>
+    </ol>
+  </section>
+
+  <section class="info">
+    <h2>リジョブ貼り付け用の文章</h2>
+    <p>採用ページの内容に合わせて、リジョブで直す項目をまとめました。求人ごとに開いて、「→」のあとの文章を貼り付けてください。書いていない項目は、今の掲載のままで大丈夫です。</p>
+    <details class="rj">
+      <summary>1. 美容師（スタイリスト）の求人</summary>
+      <pre id="rj0">1. 美容師（スタイリスト）の求人
+
+【キャッチコピー】
+今：★業務委託求人始まりました★完全週休2日★プライベートも充実の個人サロン★
+→ ★基本給22万円＋歩合制度★完全週休2日★プライベートも充実の個人サロン★
+
+【雇用形態】
+今：正社員／アルバイト・パート／業務委託
+→ 正社員／アルバイト・パート（業務委託の募集は取り下げる）
+
+【給与（正社員）】
+今：月給 20万円〜35万円　スタイリスト基本給+歩合（10%〜）
+→ 月給 22万円〜
+→ 補足：基本給22万円。技術売上の50%＋店販売上の10%で計算した歩合が基本給を上回る月は、歩合の額を支給します。指名・フリーとも対象です。
+
+【給与（アルバイト・パート）】
+→ 時給 1,200円〜
+
+【勤務時間】
+今：09:00〜18:00／早番　12:00〜21:00／遅番
+→ 09:00〜18:30／早番
+→ 12:00〜21:00／遅番
+
+【福利厚生】
+今：社会保険完備 にチェック
+→ 「社会保険完備」のチェックを外す
+
+【福利厚生の詳細】
+今：◯月1のヘアスタイルチェンジ ◯社員旅行（2年ごとにハワイ）◯交通費支給
+→ ◯月1のヘアスタイルチェンジ ◯ネイル無料 ◯カフェ昼食支給（カフェ営業日） ◯整体・ヨガ無料 ◯交通費支給 ◯雇用・労災保険（2027年社会保険完備予定）
+
+【給与・待遇（文章）】
+今の文章の最後の一文「スタイリストとして売り上げなども考慮した給料や業務委託として行うこともできます。」
+→ スタイリストは基本給22万円をベースに、技術売上の50%と店販売上の10%を歩合として計算し、高いほうを支給します。
+
+【お店の夢・想い（文章）】※任意
+採用ページでは「練習時間」という言葉を外しました。リジョブでも合わせる場合は、
+「休日を多く、勤務時間のゆとりや練習時間の確保など今までの経験とは違う新たな環境を作ることを強みに置いてます。」
+→ 休日を多く、勤務時間のゆとりなど今までの経験とは違う新たな環境を作ることを強みに置いてます。</pre>
+      <button type="button" class="cp" data-target="rj0">この求人の文章をコピー</button>
+    </details>
+    <details class="rj">
+      <summary>2. 美容師（アシスタント）の求人</summary>
+      <pre id="rj1">2. 美容師（アシスタント）の求人
+
+【給与】
+今：月給 20万円〜30万円　アシスタント 基本給20万円
+→ 月給 20万円
+→ 補足：アシスタント 基本給20万円　✳︎技術テストを毎月行い、ランクアップ制になります
+
+【試用期間】
+今：1ヶ月〜2ヶ月／月給 200,000円〜300,000円
+→ 1ヶ月〜2ヶ月／月給 200,000円
+
+【勤務時間】
+→ 変更なし（09:00〜18:30／12:00〜21:00）
+
+【福利厚生の詳細】
+今：◎交通費支給 ◎雇用・労災保険 ◎カフェ昼食支給 ◎ネイル無料 ◎ヘアチェンジ無料 …
+→ ◎交通費支給 ◎雇用・労災保険（2027年社会保険完備予定） ◎カフェ昼食支給（カフェ営業日） ◎ネイル無料 ◎ヘアチェンジ無料 ◎整体・ヨガ無料
+　 ◎春季休暇５日・夏季休暇５日・正月休暇５日　週休２日月曜、火曜日
+
+【特徴（タグ）】
+応募資格を「美容師免許を取得済みの方」に決めたので、次の3つを外す
+→ 「美容師免許不問」「通信生歓迎」「資格取得予定者」のチェックを外す
+（「未経験歓迎」は、アシスタントの経験がない方も歓迎なので、そのままで大丈夫です）</pre>
+      <button type="button" class="cp" data-target="rj1">この求人の文章をコピー</button>
+    </details>
+    <details class="rj">
+      <summary>3. アイリストの求人（新しく出す場合）</summary>
+      <pre id="rj2">3. アイリストの求人（新しく出す場合）
+
+【キャッチコピー】
+→ RiRiのアイラッシュ部門を一緒に立ち上げてくれるアイリスト募集（経験者）★完全週休2日
+
+【職種／役職】
+→ アイリスト
+
+【雇用形態】
+→ 正社員／アルバイト・パート
+
+【給与（正社員）】
+→ 月給 20万円〜
+→ 補足：基本給20万円。技術売上の50%＋店販売上の10%で計算した歩合が基本給を上回る月は、歩合の額を支給します。
+
+【給与（アルバイト・パート）】
+→ 時給 1,200円〜
+
+【勤務時間】
+→ 09:00〜18:00　勤務時間などは相談できます
+
+【休日】
+→ 完全週休2日　毎週月曜、火曜日
+
+【仕事内容】
+→ アイラッシュメニューの施術（まつげパーマ、ナチュラルブローリフト、マツエク、カラーエクステ、LEDエクステ）
+
+【必要資格・経験】
+→ 美容師免許　アイリストの経験がある方（経験者限定）
+
+【求める人物像】
+→ お店のアイラッシュ部門を一緒に立ち上げてくれる方。エステやスキンケアにも興味がある方。
+
+【福利厚生の詳細】
+→ ◎雇用・労災保険（2027年社会保険完備予定） ◎カフェ昼食支給（カフェ営業日） ◎ネイル無料 ◎ヘアチェンジ無料 ◎整体・ヨガ無料 ◎制服（アロハシャツ・エプロン）支給</pre>
+      <button type="button" class="cp" data-target="rj2">この求人の文章をコピー</button>
+    </details>
+    <button type="button" class="cp all" data-target="rjall">3つまとめてコピー</button>
+    <p class="cpmsg" id="cpmsg"></p>
+  </section>
+</div>
+
+<main class="wrap" id="form"></main>
+
+<div class="wrap">
+  <section class="out" id="out">
+    <h2>回答のまとめ</h2>
+    <p id="outmsg">下の文章をすべて選んでコピーし、LINEやメールに貼り付けて送ってください。</p>
+    <textarea id="outtext" readonly></textarea>
+  </section>
+  <button class="reset" id="reset" type="button">入力をすべて消してやり直す（2回押すと消えます）</button>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <span class="count" id="count"></span>
+    <button type="button" id="copy">回答をコピー</button>
+    <button type="button" id="share" class="sub">共有する</button>
+  </div>
+</div>
+
+<script>
+/* ▼質問の中身。type: radio（1つ選ぶ）/ check（いくつでも）/ text（1行）/ area（文章）/ multi（複数の記入欄）
+   now: 今のページでどう書いているか。質問を足す・直すときはここだけ編集すればよい */
+var PARTS = [
+ {title:'確認したいこと', note:'残りはこの4つだけです。', qs:[
+  {id:'kotsu', type:'radio', q:'1. 交通費の上限は、どれが正しいですか。', now:'<b>今のページ：</b>スタイリストは「交通費支給」、アシスタントは「交通費支給（上限20,000円）」。アイリストには交通費の記載がありません。', opts:['全員、上限20,000円','全員、上限なし','アシスタントだけ上限20,000円（今のまま）'], memo:'ほかの内容ならこちらに'},
+  {id:'fix3', type:'radio', q:'2. 今回の3つの修正は、これでよいですか。', now:'アシスタント「基本給20万円」／早番は全員 18:30 退勤／ハワイ社員旅行を外し、章を「ハワイの雰囲気の中で働きたい。」に変更。上の「B案を見る」から確かめられます。', opts:['これでよい','直したい（下に記入）'], memo:'直したいところ', area:true},
+  {id:'photowhen', type:'text', q:'3. 写真は、いつ頃送れそうですか。', ph:'例）12月20日ごろ'},
+  {id:'rejobdone', type:'radio', q:'4. リジョブの求人は、いつ直しますか。', now:'採用ページとリジョブで内容が違うと、応募する方が迷ってしまいます。できれば公開日（1月6日）までに揃えてください。', opts:['もう直した','公開日までに直す','リジョブは掲載をやめる予定'], memo:'アイリストの求人を新しく出すかどうか、など'},
+  {id:'free', type:'area', q:'ほかに気になることがあれば、自由に書いてください。', ph:''}
+ ]}
+];
+
+var KEY='riri-recruit-questions-v6', state={}, total=0;
+try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ state={}; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} refresh(); }
+function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+function field(id,ph,area){
+  var f=document.createElement(area?'textarea':'input'); if(!area) f.type='text';
+  f.placeholder=ph||''; f.value=state[id]||''; f.dataset.id=id;
+  f.addEventListener('input',function(){ state[id]=f.value; save(); }); return f;
+}
+var form=document.getElementById('form');
+PARTS.forEach(function(p){
+  var sec=el('section','part'); sec.appendChild(el('h2',null,p.title)); if(p.note) sec.appendChild(el('p',null,p.note));
+  p.qs.forEach(function(q){
+    total++;
+    var box=el('div','q'); box.id='q-'+q.id; box.appendChild(el('h3',null,q.q));
+    if(q.now) box.appendChild(el('p','now',q.now));
+    if(q.type==='radio'||q.type==='check'){
+      var o=el('div','opts');
+      q.opts.forEach(function(t,i){
+        var l=el('label'), inp=document.createElement('input');
+        inp.type=q.type==='radio'?'radio':'checkbox'; inp.name=q.id; inp.value=t;
+        var cur=state[q.id]; inp.checked=q.type==='radio'?cur===t:(cur||[]).indexOf(t)>-1;
+        inp.addEventListener('change',function(){
+          if(q.type==='radio') state[q.id]=t;
+          else { var a=(state[q.id]||[]).filter(function(x){return x!==t;}); if(inp.checked) a.push(t); state[q.id]=a; }
+          save();
+        });
+        l.appendChild(inp); l.appendChild(el('span',null,t)); o.appendChild(l);
+      });
+      box.appendChild(o);
+      if(q.memo!=null){ var m=field(q.id+'_memo',q.memo||'補足があれば',q.area); m.classList.add('memo'); box.appendChild(m); }
+    } else if(q.type==='multi'){
+      q.fields.forEach(function(f,i){ box.appendChild(el('span','lab',f[0])); box.appendChild(field(q.id+'_'+i,f[1],q.area)); });
+    } else box.appendChild(field(q.id,q.ph,q.type==='area'));
+    sec.appendChild(box);
+  });
+  form.appendChild(sec);
+});
+
+function answerOf(q){
+  var lines=[], v;
+  if(q.type==='radio'){ if(state[q.id]) lines.push('→ '+state[q.id]); }
+  else if(q.type==='check'){ v=state[q.id]||[]; if(v.length) lines.push('→ '+v.join('、')); }
+  else if(q.type==='multi'){ q.fields.forEach(function(f,i){ v=(state[q.id+'_'+i]||'').trim(); if(v) lines.push('・'+f[0]+'：'+v); }); }
+  else { v=(state[q.id]||'').trim(); if(v) lines.push('→ '+v); }
+  v=(state[q.id+'_memo']||'').trim(); if(v) lines.push('（補足）'+v);
+  return lines;
+}
+function build(){
+  var out=['【RiRi hair 採用ページ 最終確認シート（6回目）の回答】',''], n=0;
+  PARTS.forEach(function(p){
+    var block=[];
+    p.qs.forEach(function(q){ var a=answerOf(q); if(a.length){ n++; block.push('■ '+q.q); block=block.concat(a); block.push(''); } });
+    if(block.length){ out.push('＜'+p.title+'＞'); out=out.concat(block); }
+  });
+  if(!n) out.push('（まだ回答がありません）');
+  return {text:out.join('\n'),n:n};
+}
+function refresh(){
+  var n=0;
+  PARTS.forEach(function(p){ p.qs.forEach(function(q){ var d=answerOf(q).length>0; if(d) n++; document.getElementById('q-'+q.id).classList.toggle('done',d); }); });
+  document.getElementById('count').textContent='回答済み '+n+' / '+total+'問（空欄があっても送れます）';
+  var o=document.getElementById('out'); if(o.style.display==='block') document.getElementById('outtext').value=build().text;
+}
+function showOut(msg){
+  var o=document.getElementById('out'); o.style.display='block';
+  document.getElementById('outtext').value=build().text; document.getElementById('outmsg').textContent=msg;
+  o.scrollIntoView({behavior:'smooth',block:'start'});
+}
+var copyBtn=document.getElementById('copy'), shareBtn=document.getElementById('share');
+copyBtn.addEventListener('click',function(){
+  var t=build().text;
+  function ok(){ copyBtn.textContent='コピーしました'; setTimeout(function(){copyBtn.textContent='回答をコピー';},2500); showOut('コピーしました。LINEやメールに貼り付けて送ってください。うまく貼れないときは、下の文章を選んでコピーしてください。'); }
+  function ng(){ showOut('下の文章をすべて選んでコピーし、LINEやメールに貼り付けて送ってください。'); var ta=document.getElementById('outtext'); ta.focus(); ta.select(); }
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,ng); else ng();
+});
+if(navigator.share){
+  shareBtn.addEventListener('click',function(){ navigator.share({title:'RiRi hair 採用ページ 最終確認シート（6回目）の回答',text:build().text}).catch(function(){}); });
+} else shareBtn.style.display='none';
+var armed=false, resetBtn=document.getElementById('reset');
+resetBtn.addEventListener('click',function(){
+  if(!armed){ armed=true; resetBtn.textContent='もう一度押すと、入力がすべて消えます'; setTimeout(function(){armed=false;resetBtn.textContent='入力をすべて消してやり直す（2回押すと消えます）';},4000); return; }
+  try{ localStorage.removeItem(KEY); }catch(e){} location.reload();
+});
+/* リジョブ用の文章のコピー */
+function copyText(t,done){
+  function ng(){ done(false); }
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){done(true);},ng); else ng();
+}
+Array.prototype.forEach.call(document.querySelectorAll('.cp'),function(btn){
+  btn.addEventListener('click',function(){
+    var id=btn.dataset.target, t;
+    if(id==='rjall') t=Array.prototype.map.call(document.querySelectorAll('.rj pre'),function(p){return p.textContent;}).join('\n\n――――――――――\n\n');
+    else t=document.getElementById(id).textContent;
+    copyText(t,function(ok){
+      var m=document.getElementById('cpmsg');
+      if(ok){ var old=btn.textContent; btn.textContent='コピーしました'; setTimeout(function(){btn.textContent=old;},2500); m.textContent='コピーしました。リジョブの入力画面や LINE に貼り付けられます。'; }
+      else { m.textContent='コピーできませんでした。求人を開いて、文章を長押しで選んでコピーしてください。'; if(id!=='rjall'){ var r=document.createRange(); r.selectNodeContents(document.getElementById(id)); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } }
+    });
+  });
+});
+refresh();
+</script>
+</body>
+</html>
