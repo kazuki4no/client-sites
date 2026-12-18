@@ -22,14 +22,16 @@
 | `with.html` | RiRi with...(提携先) |
 | `kodawari.html` | こだわり |
 | `first-visit.html` | 初めてご来店のお客様へ |
-| `style.css` | 全ページ共通のデザイン |
+| `style.css` | 全ページ共通の土台のデザイン |
+| `theme.css` | ハワイアンのデザイン(色、筆記体の見出し、電球・波・ヤシの木などの飾り)。`style.css` のあとに読み込む |
+| `fonts/` | 筆記体のフォント(Yellowtail) |
 | `images/` | 写真 |
 
 ナビゲーションとフッターは全ページに同じ HTML が入っている。メニュー項目を変えるときは全 HTML ファイルを直す。
 
 ## 採用ページへのリンク
 
-採用ページはこのサイトとは別に作っている。ナビの「RECRUIT」、トップの募集告知、SERVICE のアイラッシュ欄からリンクしており、該当する `<a>` には `data-recruit-link` が付いている。いまはテスト用 URL(`https://kazuki4no.github.io/client-sites/riri-hair/recruit2.html`)。本番では全ページの該当リンクを `recruit/` に置き換える。
+採用ページはこのサイトとは別に作っている。ナビの「RECRUIT」、トップの「スタッフ募集中」の枠、各ページ下の募集の帯、SERVICE のアイラッシュ欄からリンクしており、該当する `<a>` には `data-recruit-link` が付いている。いまはテスト用 URL(`https://kazuki4no.github.io/client-sites/riri-hair/recruit2.html`)。本番では全ページの該当リンクを `recruit/` に置き換える。
 
 ## よくある作業
 
