@@ -188,8 +188,27 @@ function renderShop() {
 function show(html, changes) {
   const withBase = html.replace(/<head([^>]*)>/i, m => m + '<base href="' + doc.base + '" target="_blank">');
   const f = $('frame');
-  f.onload = () => { if (changes && changes.length) mark(changes); };
+  f.onload = () => {
+    fixAnchors();
+    if (changes && changes.length) mark(changes);
+  };
   f.srcdoc = withBase;
+}
+
+// ページ内リンク（#entry など）は、新しいタブを開かずにその場で移動させる
+function fixAnchors() {
+  try {
+    const d = $('frame').contentDocument;
+    d.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      const h = a.getAttribute('href') || '';
+      if (h.charAt(0) !== '#') return;
+      e.preventDefault();
+      const el = h.length > 1 ? d.getElementById(decodeURIComponent(h.slice(1))) : d.body;
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  } catch (e) {}
 }
 
 // 変わった場所すべてに枠をつけて、最初の1つまで動かす
