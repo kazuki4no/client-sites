@@ -47,6 +47,9 @@
   .chg div{border-left:4px solid #f7a823;padding-left:10px}
   .chg s{color:#889;display:block}
   .chg b{display:block;color:#0b3a66}
+  .chg .sw{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:700;color:#0b3a66}
+  .chg .sw i{display:inline-block;width:26px;height:26px;border-radius:6px;border:1px solid rgba(0,0,0,.25)}
+  .chg .sw span{color:#889}
   .decide{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
   .decide button{flex:1 1 120px;padding:11px 10px;border-radius:999px;font-weight:900}
   .ok{background:#ef8a00;color:#fff}
@@ -80,7 +83,9 @@
     .shop{flex:1 1 auto}
     .vt{display:inline-block}
     .tabs button{padding:6px 16px}
-    .left{font-size:.82rem;padding:5px 12px;margin-left:auto}
+    .left{font-size:.8rem;padding:5px 10px;margin-left:auto}
+    .ic{width:42px;height:42px}
+    .row{gap:6px}
     .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
     .chat{display:contents}
     .view,.log{grid-row:1;grid-column:1;min-height:0}
@@ -112,8 +117,10 @@
       <div class="log" id="log"></div>
       <div class="box">
         <div class="row">
+          <button class="ic" id="photo" title="トップの写真を変える">📷</button>
+          <input type="file" id="file" accept="image/*" hidden>
           <button class="ic" id="mic" title="声で入力" hidden>🎤</button>
-          <textarea id="input" rows="1" placeholder="例：営業時間を、火曜定休に変えて"></textarea>
+          <textarea id="input" rows="1" placeholder="例：全体の色を緑系にして"></textarea>
           <button class="ic send" id="send" title="送る">↑</button>
         </div>
         <div class="sub">
@@ -179,9 +186,10 @@ function renderShop() {
   $('shopName').textContent = shop.name + ' 様';
   const days = Math.max(0, Math.ceil((shop.expires - Date.now()) / 86400000));
   $('left').innerHTML = shop.expired ? 'お試し期間は終了しました'
-    : '修正 あと <b>' + shop.remaining + '</b> 回 ／ 残り <b>' + days + '</b> 日';
+    : '修正 <b>' + shop.remaining + '</b>回・写真 <b>' + shop.photos + '</b>回・残り <b>' + days + '</b>日';
   const off = busy || shop.expired || shop.remaining <= 0 || !!(doc && doc.pending);
   $('send').disabled = off; $('input').disabled = off;
+  $('photo').disabled = busy || shop.expired || shop.photos <= 0 || !!(doc && doc.pending);
   $('undo').disabled = busy || !doc || !doc.canUndo || !!doc.pending;
 }
 
@@ -234,6 +242,7 @@ function mark(changes) {
       if (!first) first = el;
     };
     for (const c of changes) {
+      if (c.kind && c.kind !== 'text') continue;
       const full = flat(c.after || '');
       const needle = full.slice(0, 12);
       if (needle.length < 2) continue;
@@ -263,11 +272,35 @@ function showPending(reply) {
   const el = add('ai', reply || '修正しました。画面でご確認ください。');
   const chg = document.createElement('div');
   chg.className = 'chg';
-  doc.pending.changes.slice(0, 6).forEach(c => {
+  let styleShown = false;
+  doc.pending.changes.slice(0, 8).forEach(c => {
     const row = document.createElement('div');
-    const s = document.createElement('s'); s.textContent = c.before || '（追加）';
-    const b = document.createElement('b'); b.textContent = c.after || '（削除）';
-    row.append(s, b); chg.appendChild(row);
+    if (c.kind === 'photo') {
+      const b = document.createElement('b'); b.textContent = 'トップの写真を差し替え';
+      row.appendChild(b);
+    } else if (c.kind === 'style') {
+      const from = c.before || [], to = c.after || [];
+      if (!from.length && !to.length) {
+        if (styleShown) return;
+        styleShown = true;
+        const b = document.createElement('b'); b.textContent = 'デザインを調整';
+        row.appendChild(b);
+      } else {
+        row.className = 'sw';
+        const chip = v => { const i = document.createElement('i'); i.style.background = v; return i; };
+        from.forEach(v => row.appendChild(chip(v)));
+        const ar = document.createElement('span'); ar.textContent = 'から';
+        row.appendChild(ar);
+        to.forEach(v => row.appendChild(chip(v)));
+        const en = document.createElement('span'); en.textContent = 'へ';
+        row.appendChild(en);
+      }
+    } else {
+      const s = document.createElement('s'); s.textContent = c.before || '（追加）';
+      const b = document.createElement('b'); b.textContent = c.after || '（削除）';
+      row.append(s, b);
+    }
+    chg.appendChild(row);
   });
   const dec = document.createElement('div');
   dec.className = 'decide';
@@ -342,6 +375,57 @@ async function send() {
   busy = false; renderShop();
 }
 
+// 写真を長辺1600pxまで縮小して、JPEGにする
+function shrink(file) {
+  return new Promise((ok, ng) => {
+    const img = new Image();
+    const src = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(src);
+      const out = q => c.toBlob(b => {
+        if (!b) return ng(new Error('この写真は読み込めませんでした。別の写真でお試しください。'));
+        if (b.size > 1400000 && q > 0.5) return out(q - 0.15);
+        ok(b);
+      }, 'image/jpeg', q);
+      out(0.82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(src); ng(new Error('この写真は読み込めませんでした。別の写真でお試しください。')); };
+    img.src = src;
+  });
+}
+
+async function sendPhoto(file) {
+  if (!file || busy) return;
+  add('me', '📷 トップの写真を送りました');
+  const wait = add('ai', '');
+  wait.innerHTML = '<span class="dots"><span></span><span></span><span></span></span>';
+  setStrip('写真を入れ替えています…');
+  showChat(false);
+  busy = true; renderShop();
+  try {
+    const blob = await shrink(file);
+    const res = await fetch(API + '/api/photo?t=' + t + '&plan=' + plan, {
+      method: 'POST', headers: { 'content-type': 'image/jpeg' }, body: blob,
+    });
+    const r = await res.json().catch(() => ({ error: '通信に失敗しました。' }));
+    if (!res.ok) throw new Error(r.error || '通信に失敗しました。');
+    wait.remove();
+    shop = r.shop;
+    doc.pending = r.pending;
+    showPending(r.reply);
+  } catch (e) {
+    wait.remove();
+    add('err', e.message);
+  }
+  busy = false; renderShop();
+}
+
 function grow() { const i = $('input'); i.style.height = 'auto'; i.style.height = Math.min(i.scrollHeight, 120) + 'px'; }
 
 function setupMic() {
@@ -373,18 +457,24 @@ async function start() {
   });
   const hi = add('ai', 'こんにちは。' + shop.name + ' 様 専用のページです。\n直したいところを、ふだんの言葉で教えてください。上のボタンで案を切り替えられます。');
   const hints = document.createElement('div'); hints.className = 'hints';
-  ['営業時間を、火曜定休に変えて', 'トップの見出しを、もっとやわらかい言い方にして', '電話番号を目立たせて'].forEach(h => {
+  ['トップの見出しを、もっとやわらかい言い方にして', '全体の色を、落ち着いた緑系にして', '電話番号を目立たせて'].forEach(h => {
     const b = document.createElement('button'); b.textContent = h;
     b.onclick = () => { $('input').value = h; grow(); $('input').focus(); };
     hints.appendChild(b);
   });
   hi.appendChild(hints);
-  setStrip('直したいところを、下の入力欄に書いて送ってください。');
+  const tip = document.createElement('div');
+  tip.style.cssText = 'margin-top:10px;font-size:.9rem;color:#556;font-weight:700';
+  tip.textContent = '📷 のボタンで、トップの写真も変えられます。';
+  hi.appendChild(tip);
+  setStrip('直したいところを、下の入力欄に書いて送ってください。📷 でトップの写真も変えられます。');
   setupMic();
   await loadPlan(shop.plans[0]);
 }
 
 $('send').onclick = send;
+$('photo').onclick = () => $('file').click();
+$('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; sendPhoto(f); };
 $('viewToggle').onclick = () => showChat(!$('app').classList.contains('show-chat'));
 $('stripText').onclick = () => showChat(true);
 $('stripOk').onclick = () => decide('/api/commit', MSG_OK);
