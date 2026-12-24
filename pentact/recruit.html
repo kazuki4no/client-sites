@@ -108,17 +108,31 @@ nav a:hover{color:var(--gold);}
 .job li::before{content:"";position:absolute;left:0;top:.95rem;width:6px;height:6px;background:var(--gold);transform:rotate(45deg);}
 .job .who{margin-top:.9rem;font-size:.85rem;color:#5a4a2a;background:#faf4e6;padding:.6rem .8rem;}
 
-/* ※7 interview（B案より） */
-.iv{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:start;background:#fff;border-radius:10px;padding:2rem;box-shadow:0 10px 30px rgba(27,43,72,.08);}
-.iv+.iv{margin-top:2rem;}
-.iv.rev{grid-template-columns:1fr 260px;}
-.iv.rev img{order:2;}
-.iv img{border-radius:10px;aspect-ratio:1/1;object-fit:cover;width:100%;}
-.iv h3{color:var(--navy);font-size:1.3rem;}
-.iv .meta{font-size:.85rem;color:var(--mute);margin-bottom:1rem;}
-.iv dt{font-weight:700;color:var(--gold);margin-top:.9rem;}
-.iv dt::before{content:"Q. ";}
-.iv dd{font-size:.95rem;}
+/* ※7 社員インタビュー（イラスト＋キャリアステップ＋Q&A） */
+.person{background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(27,43,72,.08);overflow:hidden;}
+.person+.person{margin-top:2rem;}
+.person-head{display:flex;align-items:center;gap:1.2rem;background:var(--navy);color:#fff;padding:1.2rem 2rem;}
+.person-head svg{width:84px;height:84px;flex:0 0 84px;border-radius:50%;border:3px solid var(--gold);background:#e9edf4;}
+.person-head .no{font-family:'Montserrat',sans-serif;font-weight:800;font-size:.75rem;letter-spacing:.12em;color:var(--gold-l);}
+.person-head h3{font-size:1.3rem;line-height:1.4;}
+.person-body{padding:1.8rem 2rem 2rem;}
+.steps-title{font-family:'Montserrat','Noto Sans JP',sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.1em;color:var(--gold);margin-bottom:.8rem;}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;list-style:none;margin-bottom:1.8rem;}
+.steps li{background:var(--bg);border-top:4px solid var(--gold);border-radius:0 0 8px 8px;padding:1rem 1.1rem;position:relative;font-size:.88rem;line-height:1.75;}
+.steps li b{display:block;color:var(--navy);font-size:1rem;margin-bottom:.2rem;}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:-.85rem;top:1.1rem;border:7px solid transparent;border-left-color:var(--gold);z-index:1;}
+.steps li:last-child{background:#fbf7ec;}
+.qa dt{font-weight:700;color:var(--navy);margin-top:1.1rem;padding-left:1.6rem;position:relative;}
+.qa dt::before{content:"Q";position:absolute;left:0;color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:800;}
+.qa dd{font-size:.95rem;padding-left:1.6rem;color:#333;margin-top:.2rem;}
+@media (max-width:768px){
+  .person-head{padding:1rem 1.1rem;}
+  .person-head svg{width:68px;height:68px;flex-basis:68px;}
+  .person-body{padding:1.3rem 1.1rem 1.5rem;}
+  .steps{grid-template-columns:1fr;}
+  .steps li{border-top:none;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;}
+  .steps li:not(:last-child)::after{right:auto;left:1.2rem;top:auto;bottom:-1.05rem;border:7px solid transparent;border-top-color:var(--gold);}
+}
 
 /* ※8 faq */
 .faq{max-width:800px;margin-top:2rem;}
@@ -199,7 +213,7 @@ footer{background:#0d1526;color:#9aa3b5;font-size:.85rem;padding:2.5rem 0;}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="en">Recruit 2026 ｜ 千葉県松戸市</p>
+      <p class="en">Recruit ｜ 千葉県松戸市</p>
       <h1>光で、空間を<br>変える仕事。<br><em>仲間募集。</em></h1>
       <p class="sub">LED照明とデジタルサイネージの会社、ペンタクト。「ないものは、作ればいい」を合言葉に、お客様の要望に合わせたオーダーメイドのものづくりを、企画から製造・施工まで自社で手がけています。</p>
       <div class="pills">
@@ -246,11 +260,10 @@ footer{background:#0d1526;color:#9aa3b5;font-size:.85rem;padding:2.5rem 0;}
     <p class="en">Environment</p>
     <h2 class="sec-title">働く環境・福利厚生</h2>
     <p class="sec-lead">現場の仕事でも、きちんと休める。長く働ける環境づくりに取り組んでいます。</p>
-    <!-- ▼有給取得率：数値確認中。確定したら「確認中」と説明文を差し替えてください -->
     <div class="env-wrap"><div class="env">
       <div class="card"><b>年間休日120日以上<small>（2026年度実績 121日）</small></b><svg viewBox="0 0 84 84" fill="none" stroke="#1b2b48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="18" width="60" height="52" rx="6" fill="#fff"/><path d="M12 32h60" /><rect x="12" y="18" width="60" height="14" rx="6" fill="#b5934a" stroke="#1b2b48"/><path d="M26 12v10M58 12v10"/><g fill="#1b2b48" stroke="none"><rect x="22" y="40" width="8" height="8" rx="1.5"/><rect x="38" y="40" width="8" height="8" rx="1.5"/><rect x="54" y="40" width="8" height="8" rx="1.5" fill="#b5934a"/><rect x="22" y="54" width="8" height="8" rx="1.5"/><rect x="38" y="54" width="8" height="8" rx="1.5"/><rect x="54" y="54" width="8" height="8" rx="1.5" fill="#b5934a"/></g></svg><p>夏期休暇・年末年始休暇・慶弔休暇もあり、年間を通してしっかり休める環境です。</p></div>
       <div class="card"><b>平均残業時間<small>（月 約20時間）</small></b><svg viewBox="0 0 84 84" fill="none" stroke="#1b2b48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="42" cy="44" r="28" fill="#fff"/><path d="M42 26v18l12 8" stroke="#b5934a" stroke-width="3.5"/><path d="M34 8h16M42 8v8"/></svg><p>メリハリをつけて働けるよう、業務の段取りと分担を工夫しています。</p></div>
-      <div class="card"><b>有給取得率<small>（確認中）</small></b><svg viewBox="0 0 84 84" fill="none" stroke="#1b2b48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="42" cy="42" r="30" fill="#fff"/><path d="M42 12a30 30 0 0 1 26 45L42 42z" fill="#b5934a"/><path d="M30 44l8 8 16-18" stroke-width="3.5"/></svg><p>数値を確認のうえ掲載します。</p></div>
+      <div class="card"><b>有給取得率<small>（100%）</small></b><svg viewBox="0 0 84 84" fill="none" stroke="#1b2b48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="42" cy="42" r="30" fill="#fff"/><path d="M42 12a30 30 0 0 1 26 45L42 42z" fill="#b5934a"/><path d="M30 44l8 8 16-18" stroke-width="3.5"/></svg><p>有給休暇の取得率は100%。休みを取りやすく、仕事とプライベートを両立しやすい職場です。</p></div>
       <div class="card"><b>完全週休二日制<small>（原則、土日祝休み）</small></b><svg viewBox="0 0 84 84" fill="none" stroke="#1b2b48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="18" width="60" height="52" rx="6" fill="#fff"/><path d="M12 32h60" /><rect x="12" y="18" width="60" height="14" rx="6" fill="#b5934a" stroke="#1b2b48"/><path d="M26 12v10M58 12v10"/><path d="M26 52h26l-7-7M58 60H32l7 7" stroke-width="3"/></svg><p>現場状況により休日出勤となった場合は、振替休日を取得できます。現場の仕事でも、きちんと休める会社です。</p></div>
       <div class="card"><b>充実した資格手当と<br>資格取得援助制度</b><svg viewBox="0 0 84 84" fill="none" stroke="#1b2b48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="14" width="60" height="42" rx="4" fill="#fff"/><path d="M22 26h28M22 36h18"/><circle cx="56" cy="52" r="11" fill="#b5934a"/><path d="M50 61l-3 14 9-5 9 5-3-14"/></svg><p>パソコンスキル、照明士、言語など幅広く資格取得をサポート。社員のキャリア形成を応援します。</p></div>
       <div class="card"><b>各種優待サービス</b><svg viewBox="0 0 84 84" fill="none" stroke="#1b2b48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 28a4 4 0 0 1 4-4h56a4 4 0 0 1 4 4v8a6 6 0 0 0 0 12v8a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4v-8a6 6 0 0 0 0-12z" fill="#fff"/><path d="M52 26v32" stroke-dasharray="4 5"/><path d="M31 33l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#b5934a"/></svg><p>宿泊施設やレジャー施設、映画館、飲食店などをお得な会員価格で利用できる福利厚生サービスを導入しています。</p></div>
@@ -259,17 +272,14 @@ footer{background:#0d1526;color:#9aa3b5;font-size:.85rem;padding:2.5rem 0;}
 </section>
 
 <!-- ===== ※4 採用担当者 ===== -->
-<!-- ▼代表メッセージ：メッセージ文は仮。写真（images/person.svg）とあわせて後日差し替え -->
 <section class="sec recruiter">
   <div class="wrap rec-box">
-    <img src="images/person.svg" alt="代表取締役 近藤 武夫">
     <div class="t">
       <p class="en">Message</p>
       <h2 style="font-size:clamp(1.3rem,3.5vw,1.7rem);font-weight:900;margin:.2rem 0 .8rem;">代表メッセージ</h2>
       <p>「ないものは、作ればいい」。ペンタクトはその考えで、LED照明とデジタルサイネージを、お客様のご要望に合わせて一つひとつ形にしてきました。これまでの経験を活かしたい方も、ものづくりに挑戦してみたい方も歓迎します。一緒に、まだ世の中にない光をつくりましょう。</p>
       <b style="margin-top:1rem;">代表取締役　近藤 武夫</b>
       <small>株式会社ペンタクト</small>
-      <span class="sample-note">※メッセージ文・写真は後日差し替え予定です</span>
     </div>
   </div>
 </section>
@@ -305,7 +315,7 @@ footer{background:#0d1526;color:#9aa3b5;font-size:.85rem;padding:2.5rem 0;}
         <div class="media"><video src="images/signage.mp4" poster="images/signage-poster.jpg" autoplay muted loop playsinline></video></div>
         <div class="body">
           <p class="no">Job 03</p><h3>提案営業</h3><p class="type">正社員｜LED照明／デジタルサイネージの提案営業</p>
-          <ul><li>展示会や交流会をきっかけとした、訪問または対面での提案営業</li><li>WEB等を使ったお客様への提案営業</li><li>既存顧客への定期訪問</li><li>DM・Web問い合わせ対応など、提案営業</li><li>工事部との連携・打ち合わせ・現場調査</li></ul>
+          <ul><li>展示会・交流会などをきっかけとした新規顧客への営業・提案</li><li>電話・WEB会議を活用した商談・製品提案</li><li>既存顧客への定期訪問・追加案件の提案</li><li>現場調査・見積作成・プレゼン・受発注対応</li></ul>
           <p class="who">営業・販売経験必須（業種不問）<br>普通免許（AT限定可）</p>
         </div>
       </article>
@@ -314,34 +324,36 @@ footer{background:#0d1526;color:#9aa3b5;font-size:.85rem;padding:2.5rem 0;}
 </section>
 
 <!-- ===== ※7 社員インタビュー（B案より） ===== -->
-<!-- ▼社員インタビュー：以下はサンプル。実際の社員の写真・氏名・回答に差し替えてください -->
+<!-- ▼社員インタビュー：イラストは仮（インラインSVG）。差し替える場合は各 <svg> を <img> に置き換えてください -->
 <section class="sec" id="interview">
   <div class="wrap">
     <p class="en">Interview</p>
-    <h2 class="sec-title">社員インタビュー</h2>
-    <span class="sample-note">※ここはサンプルです。実際の社員インタビューに差し替えます（写真は仮のシルエットです）</span>
-    <div class="iv">
-      <img src="images/person.svg" alt="">
-      <div>
-        <h3>T.Kさん</h3><p class="meta">電気工事士／入社5年目／前職：電気工事会社</p>
-        <dl>
-          <dt>ペンタクトを選んだ理由は？</dt><dd>電気工事の経験を活かしつつ、LEDビジョンという新しい分野に触れられると思ったからです。メーカーなので製品の中身まで分かるのが面白い。</dd>
-          <dt>仕事のやりがいは？</dt><dd>自分が取り付けた看板やビジョンが街に残ること。家族と通りかかって「あれ、俺がやった」と言えるのは工事の仕事ならではです。</dd>
-          <dt>働き方は？</dt><dd>土日祝が休みで、残業も月20時間程度。工事の仕事でここまでオン・オフがはっきりしているのは珍しいと思います。</dd>
-        </dl>
+    <h2 class="sec-title">仕事を知る、働く人を知る</h2>
+    <p class="sec-lead" style="margin-bottom:2rem;">3つの職種で働く社員に、入社後のキャリアステップと仕事への思いを聞きました。</p>
+    <article class="person">
+      <div class="person-head"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M16 120c0-24 20-34 44-34s44 10 44 34z" fill="#2d4470"/><path d="M50 88l10 10 10-10" fill="none" stroke="#fff" stroke-width="3"/><rect x="52" y="70" width="16" height="18" rx="6" fill="#e8bf9f"/><circle cx="60" cy="54" r="22" fill="#f2cfb3"/><path d="M35 60c-5-24 8-38 25-38s30 14 25 38c-1 7-3 11-6 13 2-10 1-20-3-27-9 4-23 4-32 0-4 7-5 17-3 27-3-2-5-6-6-13z" fill="#4a3b35"/><circle cx="52" cy="56" r="2" fill="#333"/><circle cx="68" cy="56" r="2" fill="#333"/><path d="M53 65q7 5 14 0" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><p class="no">INTERVIEW 01</p><h3>組立・製造スタッフ</h3></div></div>
+      <div class="person-body">
+        <p class="steps-title">CAREER STEP ｜ キャリアステップ</p>
+        <ol class="steps"><li><b>1年目</b>OJT研修を中心に、先輩社員から工具の使い方や検品、組立、点灯検査、リベット打ち、梱包まで、一通りの作業を学びます。業務に慣れてきたら、はんだ付けの作業にも取り組みます。</li><li><b>2年目</b>組立・製造業務に加え、在庫管理も担当。製品や部品の流れを理解し、製造工程全体を把握できるようになります。</li><li><b>現在</b>これまでに身につけた知識や技術を活かし、組立・製造から検品、梱包まで、一連の業務を自分で進められるようになります。状況に応じて作業の優先順位を考えながら、安定した製品づくりを目指します。</li></ol>
+        <dl class="qa"><dt>現在担当している仕事内容について教えてください</dt><dd>日々の製品の組立・製造業務に加え、在庫管理や納期に合わせた作業スケジュールの管理も担当しています。製造現場全体の状況を把握しながら、日々の業務が円滑に進むよう取り組んでいます。</dd><dt>日々の作業を進めるうえで、働きやすいと感じるところはどんなところですか？</dt><dd>困ったときにすぐ相談できる先輩が近くにいるので、安心して仕事を進められます。</dd><dt>ペンタクトでの仕事を通じて、自分自身にとってプラスになったことは何ですか？</dt><dd>会社の資格取得支援制度を利用して、照明に関する資格を取得できたことです。資格取得を通じて専門的な知識が身につき、日々の業務にも活かせるようになりました。</dd><dt>これから入社を考えている方へメッセージをお願いします</dt><dd>有給休暇を取得しやすく、仕事とプライベートの両立がしやすい職場だと思います。また、分からないことも周囲に相談しやすい環境なので、安心して働くことができます。一緒に働けることを楽しみにしています。</dd></dl>
       </div>
-    </div>
-    <div class="iv rev">
-      <img src="images/person.svg" alt="">
-      <div>
-        <h3>S.Mさん</h3><p class="meta">提案営業／入社3年目／前職：住宅設備の販売</p>
-        <dl>
-          <dt>未経験の業界で不安はなかった？</dt><dd>製品知識はゼロからでしたが、作っている人・取り付ける人が同じフロアにいるので、分からないことはその場で聞けます。</dd>
-          <dt>どんな提案をしていますか？</dt><dd>店舗に透過型サイネージを置いたり、会議室にLEDディスプレイを入れたり。「数字だけでなく、設置後どう見えるか」まで一緒に考える提案が喜ばれます。</dd>
-          <dt>これからの目標は？</dt><dd>横浜ショールームを拠点に、サイネージの提案をもっと広げていきたいです。</dd>
-        </dl>
+    </article>
+    <article class="person">
+      <div class="person-head"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M16 120c0-24 20-34 44-34s44 10 44 34z" fill="#5b6472"/><rect x="52" y="70" width="16" height="18" rx="6" fill="#e8bf9f"/><circle cx="60" cy="54" r="22" fill="#f2cfb3"/><path d="M37 52c-2-18 9-28 23-28s25 10 23 28c-3-8-7-13-10-15-8 3-18 3-26 0-3 2-7 7-10 15z" fill="#b9bec7"/><circle cx="52" cy="56" r="2" fill="#333"/><circle cx="68" cy="56" r="2" fill="#333"/><path d="M53 65q7 5 14 0" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><p class="no">INTERVIEW 02</p><h3>電気工事士</h3></div></div>
+      <div class="person-body">
+        <p class="steps-title">CAREER STEP ｜ キャリアステップ</p>
+        <ol class="steps"><li><b>1年目</b>技術職としての経験を活かし、専門知識を必要とする案件を担当。</li><li><b>5年目</b>現場支援業務にも関わりはじめ、技術と現場運営の橋渡し役として動く機会が増える。</li><li><b>現在</b>技術的視点を生かした改善提案や現場フォローを主に担当。現場全体の品質向上に貢献している。</li></ol>
+        <dl class="qa"><dt>ペンタクトで働いてよかったことは？</dt><dd>LEDの新たなジャンルへの挑戦ができたことです。</dd><dt>仕事のやりがいや、達成感を感じるのはどんなときですか？</dt><dd>大きな現場をチーム全体で乗り越えたときの一体感と達成感が心に残っています。</dd><dt>これから入社を考えている方へメッセージをお願いします</dt><dd>電気工事にはたくさんのジャンルがありますが、現場での施工を通してさまざまなスキルを身につけることができる仕事です。ぜひ一緒にスキルアップを目指して頑張りましょう。</dd></dl>
       </div>
-    </div>
+    </article>
+    <article class="person">
+      <div class="person-head"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M16 120c0-24 20-34 44-34s44 10 44 34z" fill="#1b2b48"/><path d="M48 87l12 12 12-12-6-3H54z" fill="#fff"/><path d="M57 92h6l2 22h-10z" fill="#b5934a"/><rect x="52" y="70" width="16" height="18" rx="6" fill="#e8bf9f"/><circle cx="60" cy="54" r="22" fill="#f2cfb3"/><path d="M37 52c-2-18 9-28 23-28s25 10 23 28c-3-8-7-13-10-15-8 3-18 3-26 0-3 2-7 7-10 15z" fill="#5a5552"/><circle cx="52" cy="56" r="2" fill="#333"/><circle cx="68" cy="56" r="2" fill="#333"/><path d="M53 65q7 5 14 0" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><p class="no">INTERVIEW 03</p><h3>提案営業</h3></div></div>
+      <div class="person-body">
+        <p class="steps-title">CAREER STEP ｜ キャリアステップ</p>
+        <ol class="steps"><li><b>1年目</b>OJTを中心に、先輩社員と一緒に現場作業をサポート。現場理解を深めながら基礎的な業務を習得。</li><li><b>2年目</b>先輩のフォローも受けながら担当のお客様に対応。</li><li><b>現在（5年目）</b>お客様の案件提案から見積作成、商談管理まで一連の業務を自走できるように。</li></ol>
+        <dl class="qa"><dt>入社前と入社後で、営業に対する考え方や仕事への向き合い方に変化はありましたか？</dt><dd>最初は製品販売だけだと思っていましたが、お客様の困りごとに向き合う中で「もっと根本から解決したい」と思うようになりました。</dd><dt>入社後、仕事を覚えるうえで大変だったことは何ですか？</dt><dd>入社当初は、専門知識を身につけることに苦労しました。LED照明とデジタルサイネージでは、それぞれ特徴や仕様が異なるため、お客様に最適な提案をするにはまず製品について深く理解する必要があります。</dd><dt>ペンタクトの営業職ならではの特徴や魅力は何ですか？</dt><dd>ペンタクトの提案営業は、単に製品を販売するだけではありません。お客様が何を必要としているのか、抱えている課題を解決するには何が最適なのかを考え、提案から工事まで一貫して携わる仕事です。</dd><dt>この仕事のやりがいを教えてください</dt><dd>お客様のニーズに応じた提案はもちろん、お客様の問題を解決する仕事を通じてやりがいを感じています。</dd></dl>
+      </div>
+    </article>
   </div>
 </section>
 
