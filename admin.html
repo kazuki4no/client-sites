@@ -455,7 +455,9 @@ async function start() {
     b.onclick = () => { if (!busy && p !== plan) loadPlan(p); };
     $('tabs').appendChild(b);
   });
-  const hi = add('ai', 'こんにちは。' + shop.name + ' 様 専用のページです。\n直したいところを、ふだんの言葉で教えてください。上のボタンで案を切り替えられます。');
+  const single = shop.plans.length === 1;
+  $('tabs').hidden = single;   // 1ページだけのときは、案の切り替えを出さない
+  const hi = add('ai', 'こんにちは。' + shop.name + ' 様 専用のページです。\n直したいところを、ふだんの言葉で教えてください。' + (single ? '' : '上のボタンで案を切り替えられます。'));
   const hints = document.createElement('div'); hints.className = 'hints';
   ['トップの見出しを、もっとやわらかい言い方にして', '全体の色を、落ち着いた緑系にして', '電話番号を目立たせて'].forEach(h => {
     const b = document.createElement('button'); b.textContent = h;
